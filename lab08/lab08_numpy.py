@@ -50,3 +50,37 @@ if __name__ == "__main__":
     print("Первые два столбца:", first_columns, first_columns.shape, sep="\n")
     print("Строки 1–3, столбцы 2–4:", rectangle, rectangle.shape, sep="\n")
     print("Правый нижний угол:", bottom_right, bottom_right.shape, sep="\n")
+
+    # Задание 5. Изменение элементов срезами.
+    vector = np.array([10, 20, 30, 40, 50])
+    vector[1:4] = 0
+    small_matrix = np.arange(1, 10).reshape(3, 3)
+    small_matrix[0, :] = -1
+    small_matrix[1:, 1:] = 9
+    print("Пример с вектором:", vector)
+    print("Пример с матрицей:", small_matrix, sep="\n")
+
+    # .copy() создаёт независимый массив. При присваивании changed_hours = hours
+    # обе переменные ссылались бы на один массив, и замены изменили бы исходный hours.
+    changed_hours = hours.copy()
+    changed_hours[2:5] = 99
+    changed_hours[::2] = -1
+    print("Изменённый hours:", changed_hours)
+    print("Исходный hours:", hours)
+
+    changed_matrix = matrix.copy()
+    changed_matrix[1, :] = 0
+    changed_matrix[:, -1] = -1
+    changed_matrix[1:4, 1:4] = 100
+    print("Изменённая matrix:", changed_matrix, sep="\n")
+    print("Исходная matrix:", matrix, sep="\n")
+
+    # Задание 6. Изменение формы и транспонирование.
+    numbers = np.arange(12)
+    # В numbers 12 элементов, поэтому форма (3, 4) подходит.
+    # Для формы (5, 3) нужно 15 элементов, и reshape вызовет ValueError.
+    table = numbers.reshape(3, 4)
+    transposed = table.T
+    print("numbers.shape:", numbers.shape)
+    print("table.shape:", table.shape)
+    print("transposed.shape:", transposed.shape)
