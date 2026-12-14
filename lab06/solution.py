@@ -1,9 +1,11 @@
+from posixpath import splitext
+
+
 def count_by_extension(paths: list[str]) -> dict[str, int]:
     counts = {}
     for path in paths:
-        filename = path.rsplit("/", 1)[-1]
-        _, separator, suffix = filename.rpartition(".")
-        extension = suffix.lower() if separator else ""
+        _, suffix = splitext(path)
+        extension = suffix[1:].lower()
         counts[extension] = counts.get(extension, 0) + 1
     return counts
 
