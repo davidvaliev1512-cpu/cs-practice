@@ -10,3 +10,15 @@ def count_by_extension(paths: list[str]) -> dict[str, int]:
 
 def deepest_path(paths: list[str]) -> str:
     return min(paths, key=lambda path: (-path.count("/"), path), default="")
+
+
+def human_size(n_bytes: int) -> str:
+    if n_bytes < 1024:
+        return f"{n_bytes} Б"
+
+    factor = 1024
+    for unit in ("КБ", "МБ", "ГБ"):
+        if n_bytes < factor * 1024:
+            return f"{n_bytes / factor:.1f} {unit}"
+        factor *= 1024
+    return f"{n_bytes / factor:.1f} ТБ"
