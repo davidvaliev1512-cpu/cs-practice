@@ -1,10 +1,25 @@
 from collections import defaultdict
+from math import isfinite
 from statistics import mean
 
 
 def parse_record(line: str) -> dict:
-    city, temp, date = line.split(";")
-    return {"city": city, "temp": float(temp), "date": date}
+    fields = line.split(";")
+    if len(fields) != 3:
+        raise ValueError("Ожидалось три поля: город;температура;дата")
+
+    city, temp, date = (field.strip() for field in fields)
+    if not city or not date:
+        raise ValueError("Город и дата должны быть заполнены")
+
+    try:
+        temperature = float(temp)
+    except ValueError as error:
+        raise ValueError(f"Некорректная температура: {temp!r}") from error
+    if not isfinite(temperature):
+        raise ValueError(f"Температура должна быть конечным числом: {temp!r}")
+
+    return {"city": city, "temp": temperature, "date": date}
 
 
 def read_valid(lines: list[str]) -> list[dict]:
