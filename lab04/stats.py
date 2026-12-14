@@ -8,18 +8,18 @@ def parse_record(line: str) -> dict:
     if len(fields) != 3:
         raise ValueError("Ожидалось три поля: город;температура;дата")
 
-    city, temp, date = (field.strip() for field in fields)
+    city, raw_temperature, date = (field.strip() for field in fields)
     if not city or not date:
         raise ValueError("Город и дата должны быть заполнены")
 
     try:
-        temperature = float(temp)
+        temperature = float(raw_temperature.replace(",", "."))
     except ValueError as error:
-        raise ValueError(f"Некорректная температура: {temp!r}") from error
+        raise ValueError(f"Некорректная температура: {raw_temperature!r}") from error
     if not isfinite(temperature):
-        raise ValueError(f"Температура должна быть конечным числом: {temp!r}")
+        raise ValueError(f"Температура должна быть конечным числом: {raw_temperature!r}")
 
-    return {"city": city, "temp": temperature, "date": date}
+    return {"city": city, "temperature": temperature, "date": date}
 
 
 def read_valid(lines: list[str]) -> list[dict]:
@@ -38,7 +38,7 @@ def read_valid(lines: list[str]) -> list[dict]:
 def average_by_city(records: list[dict]) -> dict:
     temperatures = defaultdict(list)
     for record in records:
-        temperatures[record["city"]].append(record["temp"])
+        temperatures[record["city"]].append(record["temperature"])
     return {city: round(mean(values), 1) for city, values in temperatures.items()}
 
 
