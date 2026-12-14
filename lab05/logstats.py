@@ -15,7 +15,7 @@ def parse_event(line: str) -> dict:
     if level not in LEVELS:
         raise ValueError(f"Неизвестный уровень журнала: {level}")
 
-    return {"timestamp": timestamp, "level": level, "message": message}
+    return {"time": timestamp, "level": level, "message": message}
 
 
 def count_levels(lines: Iterable[str]) -> dict:
