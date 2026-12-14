@@ -39,9 +39,9 @@ def average_by_city(records: list[dict]) -> dict:
     temperatures = defaultdict(list)
     for record in records:
         temperatures[record["city"]].append(record["temp"])
-    return {city: mean(values) for city, values in temperatures.items()}
+    return {city: round(mean(values), 1) for city, values in temperatures.items()}
 
 
 def warmest_city(records: list[dict]) -> str:
     averages = average_by_city(records)
-    return max(averages, key=averages.__getitem__, default="")
+    return min(averages, key=lambda city: (-averages[city], city), default="")
