@@ -47,3 +47,13 @@ def top_errors(lines: Iterable[str], n: int) -> list[list]:
 
     most_common = nsmallest(n, counts.items(), key=lambda item: (-item[1], item[0]))
     return [[message, count] for message, count in most_common]
+
+
+def format_report(counts: dict, errors: list[list]) -> str:
+    lines = ["Отчёт по журналу", ""]
+    lines.extend(f"{level}: {counts[level]}" for level in sorted(counts))
+    if counts:
+        lines.append("")
+    lines.append("Частые ошибки:")
+    lines.extend(f"- {message} — {count}" for message, count in errors)
+    return "\n".join(lines) + "\n"
