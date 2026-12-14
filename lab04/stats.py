@@ -23,7 +23,16 @@ def parse_record(line: str) -> dict:
 
 
 def read_valid(lines: list[str]) -> list[dict]:
-    return [parse_record(line) for line in lines]
+    records = []
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            record = parse_record(line)
+        except ValueError:
+            continue
+        records.append(record)
+    return records
 
 
 def average_by_city(records: list[dict]) -> dict:
@@ -35,4 +44,4 @@ def average_by_city(records: list[dict]) -> dict:
 
 def warmest_city(records: list[dict]) -> str:
     averages = average_by_city(records)
-    return max(averages, key=averages.__getitem__)
+    return max(averages, key=averages.__getitem__, default="")
