@@ -23,7 +23,7 @@ def _parse_scalar(value: str) -> str | int | float | bool:
         pass
 
     try:
-        number = float(value.replace(",", "."))
+        number = float(value)
     except ValueError:
         return value
     return number if isfinite(number) else value
