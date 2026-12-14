@@ -1,4 +1,5 @@
 import csv
+import json
 from io import StringIO
 from math import isfinite
 
@@ -54,3 +55,15 @@ def parse_settings(lines: list[str]) -> dict:
             current_list = []
             settings[name] = current_list
     return settings
+
+
+def merge_by_key(rows: list[dict], extra: dict, key: str = "id") -> list[dict]:
+    merged = []
+    for row in rows:
+        details = extra.get(row[key], {}) if key in row else {}
+        merged.append(details | row)
+    return merged
+
+
+def records_to_json(records: list[dict]) -> str:
+    return json.dumps(records, ensure_ascii=False, indent=2, sort_keys=True)
